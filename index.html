@@ -2,7 +2,8 @@
 <html lang="id">
 
 <head>
-    <meta charset="utf-8">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Denmas Kreatif Digital — Profil Perusahaan</title>
     <link rel="icon" type="image/x-icon" href="./assets/favicon.ico">
     <link rel="stylesheet" href="./vendor/google-fonts/fonts.css">
@@ -48,23 +49,113 @@
                 h4 {
                     font-family: Poppins, Arial, sans-serif
                 }
+
+                .nav-toggle {
+                    position: absolute;
+                    opacity: 0;
+                    pointer-events: none
+                }
+
+                .nav-toggle-btn {
+                    display: none;
+                    align-items: center;
+                    justify-content: center;
+                    width: 42px;
+                    height: 42px;
+                    border: 1px solid #E5EAEC;
+                    border-radius: 8px;
+                    cursor: pointer;
+                    color: #1E2A2F
+                }
+
+                .nav-toggle:focus-visible+.nav-toggle-btn {
+                    outline: 2px solid #04B4E0;
+                    outline-offset: 2px
+                }
+
+                .nav-toggle-btn .icon-close {
+                    display: none
+                }
+
+                .nav-toggle:checked+.nav-toggle-btn .icon-open {
+                    display: none
+                }
+
+                .nav-toggle:checked+.nav-toggle-btn .icon-close {
+                    display: block
+                }
+
+                .nav-menu {
+                    display: flex;
+                    flex-wrap: wrap;
+                    align-items: center;
+                    gap: 28px;
+                    font-size: 15px;
+                    font-weight: 500
+                }
+
+                @media (max-width: 768px) {
+                    .nav-toggle-btn {
+                        display: inline-flex
+                    }
+
+                    .nav-menu {
+                        display: none;
+                        position: absolute;
+                        top: 100%;
+                        left: 0;
+                        right: 0;
+                        background: #ffffff;
+                        border-bottom: 1px solid #E5EAEC;
+                        box-shadow: 0 12px 24px rgba(30, 42, 47, 0.08);
+                        padding: 12px 32px 20px;
+                        flex-direction: column;
+                        align-items: stretch;
+                        gap: 4px;
+                        z-index: 50
+                    }
+
+                    .nav-toggle:checked~.nav-menu {
+                        display: flex
+                    }
+
+                    .nav-menu a {
+                        padding: 12px 0
+                    }
+
+                    .nav-menu a.nav-cta {
+                        text-align: center;
+                        margin-top: 8px;
+                        padding: 12px 22px
+                    }
+                }
             </style>
         </helmet>
         <div style="font-family: Inter, Arial, sans-serif; color: #1E2A2F; background: #ffffff; overflow: hidden">
 
             <!-- NAV -->
-            <header style="border-bottom: 1px solid #E5EAEC; background: #ffffff">
+            <header style="position: relative; border-bottom: 1px solid #E5EAEC; background: #ffffff">
                 <div
                     style="max-width: 1200px; margin: 0 auto; padding: 18px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
                     <a href="#beranda" style="display: flex"><img src="./assets/6d6aec3c7f67be65cb96b1a609245ba5.png"
                             alt="Denmas Digital" style="height: 44px; width: auto"></a>
-                    <nav aria-label="Menu utama"
-                        style="display: flex; flex-wrap: wrap; align-items: center; gap: 28px; font-size: 15px; font-weight: 500">
+                    <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Buka menu navigasi">
+                    <label for="nav-toggle" class="nav-toggle-btn" aria-label="Menu">
+                        <svg class="icon-open" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                            <path d="M4 7h16M4 12h16M4 17h16"></path>
+                        </svg>
+                        <svg class="icon-close" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                            <path d="M6 6l12 12M18 6L6 18"></path>
+                        </svg>
+                    </label>
+                    <nav aria-label="Menu utama" class="nav-menu">
                         <a href="#tentang" style="color: #1E2A2F; text-decoration: none">Tentang</a>
                         <a href="#layanan" style="color: #1E2A2F; text-decoration: none">Layanan</a>
                         <a href="#produk" style="color: #1E2A2F; text-decoration: none">Produk</a>
                         <!-- <a href="#portofolio" style="color: #1E2A2F; text-decoration: none">Portofolio</a> -->
-                        <a href="#kontak"
+                        <a href="#kontak" class="nav-cta"
                             style="background: #04B4E0; color: #1E2A2F; text-decoration: none; font-family: Poppins, Arial, sans-serif; font-weight: 600; padding: 12px 22px; border-radius: 6px">Hubungi
                             Kami</a>
                     </nav>
@@ -79,7 +170,7 @@
                         style="margin: 0 0 18px; font-size: 13px; font-weight: 600; letter-spacing: 0.18em; color: #0A7896">
                         STUDIO KREATIF &amp; DIGITAL · KARAWANG</p>
                     <h1
-                        style="margin: 0 0 22px; font-size: 60px; line-height: 1.1; font-weight: 700; letter-spacing: -0.01em">
+                        style="margin: 0 0 22px; font-size: clamp(32px, 8vw, 60px); line-height: 1.1; font-weight: 700; letter-spacing: -0.01em">
                         Partner kreatif,<br>digital solution</h1>
                     <p style="margin: 0 0 34px; font-size: 18px; line-height: 1.65; color: #4A5A60; max-width: 540px">CV
                         Denmas Kreatif Digital membantu bisnis dan instansi tampil lebih baik di dunia digital. Di dunia Artificial Intelligence (AI) saat ini semua ide dapat kita wujudkan dengan sangat cepat dan akurat.</p>
@@ -249,16 +340,16 @@
                         Platform digital yang kami kembangkan.</h2>
                     <p style="margin: 0 0 44px; font-size: 17px; line-height: 1.65; color: #C9D2D5; max-width: 620px">
                         Selain mengembangkan dan memelihara proyek klien, kami juga mengembangkan produk digital sendiri.</p>
-                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px">
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 24px">
                         <div
                             style="background: #ffffff; color: #1E2A2F; border-radius: 16px; padding: 32px; display: flex; flex-direction: column; gap: 18px">
-                            <div style="display: flex; align-items: start; justify-content: space-between; gap: 12px">
+                            <div style="display: flex; flex-wrap: wrap; align-items: start; justify-content: space-between; gap: 12px">
                                 <div data-picture-slot="contain"
-                                    style="width: 200px; height: 100px; background: #F3F6F7; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 12px; color: #5B6B71">
-                                    <img src="./assets/get-merit.png" alt="GetMerit" style="height: 80px; width: auto">
+                                    style="width: 200px; max-width: 100%; height: 100px; padding: 10px 14px; box-sizing: border-box; background: #F3F6F7; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 12px; color: #5B6B71">
+                                    <img src="./assets/get-merit.png" alt="GetMerit" style="max-width: 100%; max-height: 80px; width: auto; height: auto; object-fit: contain">
                                 </div>
                                 <span
-                                    style="font-size: 12px; font-weight: 600; background: #E3F6FC; color: #0A6680; padding: 6px 12px; border-radius: 999px">Dalam
+                                    style="font-size: 12px; font-weight: 600; background: #E3F6FC; color: #0A6680; padding: 6px 12px; border-radius: 999px; white-space: nowrap">Dalam
                                     pengembangan</span>
                             </div>
                             <h3 style="margin: 0; font-size: 26px; font-weight: 700">getmerit.id</h3>
@@ -271,13 +362,13 @@
                         </div>
                         <div
                             style="background: #ffffff; color: #1E2A2F; border-radius: 16px; padding: 32px; display: flex; flex-direction: column; gap: 18px">
-                            <div style="display: flex; align-items: start; justify-content: space-between; gap: 12px">
+                            <div style="display: flex; flex-wrap: wrap; align-items: start; justify-content: space-between; gap: 12px">
                                 <div data-picture-slot="contain"
-                                    style="width: 230px; height: 100px; background: #F3F6F7; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 12px; color: #5B6B71">
-                                    <img src="./assets/diy-cetak.png" alt="GetMerit" style="height: 80px; width: auto">                                    
+                                    style="width: 230px; max-width: 100%; height: 100px; padding: 10px 14px; box-sizing: border-box; background: #F3F6F7; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 12px; color: #5B6B71">
+                                    <img src="./assets/diy-cetak.png" alt="DIYcetak" style="max-width: 100%; max-height: 80px; width: auto; height: auto; object-fit: contain">
                                 </div>
                                 <span
-                                    style="font-size: 12px; font-weight: 600; background: #E3F6FC; color: #0A6680; padding: 6px 12px; border-radius: 999px">Dalam
+                                    style="font-size: 12px; font-weight: 600; background: #E3F6FC; color: #0A6680; padding: 6px 12px; border-radius: 999px; white-space: nowrap">Dalam
                                     pengembangan</span>
                             </div>
                             <h3 style="margin: 0; font-size: 26px; font-weight: 700">diycetak.id</h3>
@@ -382,6 +473,12 @@
         return {};
         }
         }
+    </script>
+    <script>
+        document.addEventListener('click', (e) => {
+            const t = document.getElementById('nav-toggle');
+            if (t && t.checked && (e.target.closest('.nav-menu a') || !e.target.closest('header'))) t.checked = false;
+        });
     </script>
 </body>
 </html>
